@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <title>Ender 3 Controller Pro (Web)</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <h1>Ender 3 Controller Pro (Web)</h1>
+
+    <div id="temps">
+      <span id="hotend">Hotend: —</span>
+      <span id="bed">Bed: —</span>
+      <button id="refresh-temp" title="Refresh Temperature">⟳</button>
+    </div>
+
+    <div id="progress">
+      <div id="progress-bar" style="width: 0%;">0%</div>
+      <span id="eta">ETA: --:--</span>
+    </div>
+
+    <div id="tabs">
+      <button class="tab-btn active" data-tab="connection">Connection</button>
+      <button class="tab-btn" data-tab="jog">Jog</button>
+      <button class="tab-btn" data-tab="temperature">Temperature</button>
+      <button class="tab-btn" data-tab="print">Print</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+      <button class="tab-btn" data-tab="console">Console</button>
+    </div>
+
+    <div id="tab-content">
+      <div id="connection" class="tab-panel active">
+        <div id="connection-status">
+          <span id="connection-light" class="status-light disconnected"></span>
+          <span id="connection-text">Disconnected</span>
+        </div>
+        <input id="port" placeholder="COM3 or /dev/ttyUSB0">
+        <button id="connect">Connect</button>
+        <button id="disconnect">Disconnect</button>
+        <button id="home">Auto Home (G28)</button>
+        <button id="estop" style="background:var(--danger-color);">EMERGENCY STOP</button>
+        <span id="status">Idle</span>
+      </div>
+
+      <div id="jog" class="tab-panel">
+        <div id="jog-grid">
+          <button data-cmd="G1 Y10 F3000">↑</button>
+          <button data-cmd="G1 X10 F3000">→</button>
+          <button data-cmd="G1 Y-10 F3000">↓</button>
+          <button data-cmd="G1 X-10 F3000">←</button>
+          <button data-cmd="G1 Z5 F600">Z+</button>
+          <button data-cmd="G1 Z-5 F600">Z-</button>
+        </div>
+      </div>
+
+      <div id="temperature" class="tab-panel">
+        <div>
+          <label>Hotend Target:</label>
+          <input type="number" id="hotend-set" min="0" max="260" value="200"> °C
+          <button id="set-hotend">Set</button>
+        </div>
+        <div>
+          <label>Bed Target:</label>
+          <input type="number" id="bed-set" min="0" max="110" value="60"> °C
+          <button id="set-bed">Set</button>
+        </div>
+      </div>
+
+      <div id="print" class="tab-panel">
+        <div>
+          <input type="file" id="gcodefile">
+          <button id="upload">Upload</button>
+          <button id="start">Start Uploaded</button>
+          <button id="pause">Pause</button>
+          <button id="resume">Resume</button>
+          <button id="stop">Stop</button>
+        </div>
+        <div>
+          <h3>SD Card</h3>
+          <button id="sd-refresh">Refresh SD</button>
+          <select id="sd-files" size="5"></select>
+          <button id="sd-start">Start Selected</button>
+        </div>
+        <div id="print-status">Status: Idle</div>
+      </div>
+
+      <div id="settings" class="tab-panel">
+        <div>
+          <label>Background Color:</label>
+          <input type="color" id="bg-color" value="#1e1e1e">
+          <button id="pick-bg">Apply</button>
+        </div>
+        <div>
+          <label>Tabs Color:</label>
+          <input type="color" id="tabs-color" value="#2d2d2d">
+          <button id="pick-tabs">Apply</button>
+        </div>
+        <button id="reset-theme">Reset Defaults</button>
+      </div>
+
+      <div id="console" class="tab-panel">
+        <textarea id="console-text" readonly></textarea>
+        <div id="cmdrow">
+          <input id="cmd" placeholder="G-code command">
+          <button id="send">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
